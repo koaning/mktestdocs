@@ -16,15 +16,17 @@ def register_executor(lang, executor):
     _executors[lang] = executor
 
 
-def exec_bash(source):
+def exec_bash(source, timeout=60):
     """Exec the bash source given in a new subshell
 
     Does not return anything, but if any command returns not-0 an error
-    will be raised
+    will be raised. Commands that run longer than `timeout` seconds are
+    killed and raise subprocess.TimeoutExpired, so an interactive or
+    otherwise hanging command cannot block the caller forever.
     """
     command = ["bash", "-e", "-u", "-c", source]
     try:
-        subprocess.run(command, check=True)
+        subprocess.run(command, check=True, timeout=timeout)
     except Exception:
         print(source)
         raise

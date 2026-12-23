@@ -20,5 +20,5 @@ GREETING="hello"
 This also shouldn't work.
 
 ```bash
-import math
+this_command_does_not_exist
 ```
